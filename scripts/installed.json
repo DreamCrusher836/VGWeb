@@ -1,0 +1,128 @@
+{
+  "hero": {
+    "photoId": 5974285,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/5974285/",
+    "out": "public/images/hero.jpg",
+    "subject": "woodworking workshop",
+    "source": "2400x1600",
+    "bytes": 198172
+  },
+  "value": {
+    "photoId": 13005858,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/13005858/",
+    "out": "public/images/value.jpg",
+    "subject": "craftsman working wood",
+    "source": "2400x1600",
+    "bytes": 77246
+  },
+  "origin": {
+    "photoId": 5865162,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/5865162/",
+    "out": "public/images/origin.jpg",
+    "subject": "wooden table interior",
+    "source": "2400x1600",
+    "bytes": 83352
+  },
+  "maple-ridge": {
+    "photoId": 7587864,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/7587864/",
+    "out": "public/images/projects/maple-ridge.jpg",
+    "subject": "kitchen island",
+    "source": "2400x1602",
+    "bytes": 154295
+  },
+  "founders-hall": {
+    "photoId": 10877168,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/10877168/",
+    "out": "public/images/projects/founders-hall.jpg",
+    "subject": "communal wooden tables",
+    "source": "2400x3600",
+    "bytes": 225579
+  },
+  "meridian": {
+    "photoId": 5472818,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/5472818/",
+    "out": "public/images/projects/meridian.jpg",
+    "subject": "wooden meeting table",
+    "source": "2400x3600",
+    "bytes": 170319
+  },
+  "larkspur": {
+    "photoId": 37737840,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/37737840/",
+    "out": "public/images/projects/larkspur.jpg",
+    "subject": "dining table",
+    "source": "2400x3600",
+    "bytes": 123699
+  },
+  "step-1": {
+    "photoId": 36150701,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/36150701/",
+    "out": "public/images/case/step-1.jpg",
+    "subject": "bookshop interior",
+    "source": "2400x3404",
+    "bytes": 188021
+  },
+  "step-4": {
+    "photoId": 10316634,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/10316634/",
+    "out": "public/images/case/step-4.jpg",
+    "subject": "wood detail closeup",
+    "source": "2400x1597",
+    "bytes": 154901
+  },
+  "step-5": {
+    "photoId": 20843264,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/20843264/",
+    "out": "public/images/case/step-5.jpg",
+    "subject": "cafe counter",
+    "source": "2400x3600",
+    "bytes": 164161
+  },
+  "anders-room": {
+    "photoId": 3952090,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/3952090/",
+    "out": "public/images/case-studies/anders-room.jpg",
+    "subject": "bookstore counter",
+    "source": "2400x1602",
+    "bytes": 292411
+  },
+  "hollis-house": {
+    "photoId": 10117730,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/10117730/",
+    "out": "public/images/case-studies/hollis-house.jpg",
+    "subject": "kitchen island home",
+    "source": "2400x1601",
+    "bytes": 118416
+  },
+  "north-fork": {
+    "photoId": 13926769,
+    "tier": "primary",
+    "page": "https://www.pexels.com/photo/13926769/",
+    "out": "public/images/case-studies/north-fork.jpg",
+    "subject": "taproom/bar interior",
+    "source": "2400x3000",
+    "bytes": 153683
+  },
+  "og": {
+    "photoId": 5974285,
+    "tier": "cropped from hero",
+    "page": "https://www.pexels.com/photo/5974285/",
+    "out": "public/og.jpg",
+    "subject": "social share card",
+    "source": "2400x1350",
+    "bytes": 64191
+  }
+}

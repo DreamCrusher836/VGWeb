@@ -1,0 +1,401 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  DESIGN TOKENS — CSS custom properties (single source of truth)
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Colors are stored as space-separated RGB *channels* so Tailwind can apply
+ *  opacity modifiers (bg-pine-700/40). In raw CSS use: rgb(var(--color-pine-700)).
+ *
+ *  WCAG AA CONTRAST CHECK (normal text needs ≥ 4.5:1, large/UI ≥ 3:1):
+ *    ink-900  on cream-50 .......... 13.48:1  ✅ AA  (primary body text)
+ *    ink-900  on cream-100 ......... 12.15:1  ✅ AA  (body on cards)
+ *    ink-900  on white ............. 14.41:1  ✅ AA
+ *    pine-700 on cream-50 ...........  8.70:1  ✅ AA  (headings / brand on paper)
+ *    pine-700 on cream-100 ..........  7.85:1  ✅ AA
+ *    pine-700 on white ..............  9.31:1  ✅ AA
+ *    pine-500 on cream-50 ...........  5.26:1  ✅ AA  (secondary / muted TEXT)
+ *    white    on pine-700 ...........  9.31:1  ✅ AA  (button label on brand)
+ *    white    on pine-900 .......... 10.85:1  ✅ AA  (footer bottom bar)
+ *    white    on pine-500 ...........  5.63:1  ✅ AA
+ *    ink-900  on oak-500 ............  5.58:1  ✅ AA  (text on tan feature bg)
+ *    ink-900  on oak-300 ............  8.07:1  ✅ AA
+ *    white    on error ..............  5.85:1  ✅ AA
+ *    white    on success ............  4.93:1  ✅ AA
+ *    white    on warning ............  3.02:1  ⚠️ AA-large only → use for icons /
+ *                                              large labels, not small body text.
+ *    pine-700 on oak-500 ............  3.60:1  ⚠️ AA-large only → the "pine on tan"
+ *                                              button uses pine-900 (4.20:1) at a
+ *                                              large/semibold size; for tan surfaces
+ *                                              prefer ink-900 (5.58:1) for body copy.
+ *    sage-300 on cream-50 ...........  2.26:1  ❌ FAILS as text → sage-300 is for
+ *                                              BORDERS / DIVIDERS ONLY. Use pine-500
+ *                                              for muted text labels instead.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+  /* Color channels (R G B) — see tailwind.config.ts for the alpha wrapper. */
+  --color-pine-900: 51 64 58; /* #33403A */
+  --color-pine-700: 61 74 66; /* #3D4A42 — PRIMARY brand */
+  --color-pine-500: 92 107 97; /* #5C6B61 */
+  --color-sage-300: 157 170 159; /* #9DAA9F */
+  --color-oak-500: 194 154 107; /* #C29A6B — ACCENT */
+  --color-oak-300: 216 190 155; /* #D8BE9B */
+  --color-cream-50: 250 247 241; /* #FAF7F1 — page bg */
+  --color-cream-100: 241 235 225; /* #F1EBE1 */
+  --color-white: 255 255 255; /* #FFFFFF */
+  --color-ink-900: 38 43 39; /* #262B27 — body text */
+  --color-success: 78 122 90; /* #4E7A5A */
+  --color-warning: 192 138 62; /* #C08A3E */
+  --color-error: 166 71 62; /* #A6473E */
+
+  /* Typography (component-scoped) */
+  --text-annotation: clamp(3rem, 6vw, 5rem); /* AnnotationNumber (handwritten step no.) */
+
+  /* Spacing / layout */
+  --section-y: clamp(4rem, 8vw, 7.5rem); /* vertical section padding */
+  --chevron-depth: clamp(2.5rem, 6vw, 5rem); /* saw-cut section divider depth */
+  --nav-h: 5rem; /* 80px — sticky navbar default height */
+  --nav-h-scrolled: 4.5rem; /* 72px — navbar height after scroll > 24px */
+  --hero-h: min(88vh, 900px); /* hero canvas min-height (desktop) */
+  --hero-h-mobile: min(76vh, 700px); /* hero canvas min-height (mobile) */
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --duration-draw: 1200ms;
+  --duration-zoom: 1800ms; /* hero one-time background zoom-out */
+  --ease-craft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky-nav: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Keep in-page anchor targets clear of the fixed navbar. */
+    scroll-padding-top: var(--nav-h);
+  }
+
+  /* Paper background + ink text + Work Sans by default. */
+  body {
+    @apply bg-cream-50 font-body text-body-md text-ink-900 antialiased;
+  }
+
+  /* Brand rule: every heading is Saira Stencil, uppercase, tracked 0.03em. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display uppercase tracking-display text-pine-700;
+  }
+
+  ::selection {
+    @apply bg-oak-500 text-pine-900;
+  }
+}
+
+@layer components {
+  /* Shared page container: max-w 1200px, px-6 mobile / px-10 (lg) desktop. */
+  .site-container {
+    @apply mx-auto w-full max-w-container px-6 lg:px-10;
+  }
+}
+
+@layer utilities {
+  /*
+   * Fill with the element's OWN text color at 10% opacity. Used by the outline
+   * <Button> hover so it adapts to whatever surface it sits on (white on pine,
+   * ink on tan, pine on cream) without hardcoding a color.
+   */
+  .bg-current-10 {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+/*
+ * SVG line-draw (SketchArrow). Paths use pathLength=1 + [data-draw].
+ * Default: fully drawn (static) so arrows are visible without JS. When an
+ * ancestor gains `.js-inview` (added on scroll in Part 10) the stroke animates
+ * from hidden → drawn over --duration-draw with the craft easing. Motion is
+ * disabled under prefers-reduced-motion (arrows remain fully visible).
+ */
+[data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.js-inview [data-draw] {
+  stroke-dashoffset: 1;
+  animation: hg-draw var(--duration-draw) var(--ease-craft) forwards;
+}
+
+@keyframes hg-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-inview [data-draw] {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * Mobile drawer items: staggered fade + slide-in. The per-item delay is set
+ * inline (60ms increments). `both` fill mode keeps items hidden during their
+ * delay, then holds the drawn state.
+ */
+@keyframes hg-drawer-item {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-item {
+  animation: hg-drawer-item var(--duration-base) var(--ease-craft) both;
+}
+
+/* Reduced motion: no stagger or slide — instant, fully-visible swap. */
+@media (prefers-reduced-motion: reduce) {
+  .drawer-item {
+    animation: none !important;
+    animation-delay: 0ms !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Hero entrance — pure-CSS keyframes so <Hero> stays a server component.
+ * Each element gets a per-line animation-delay inline (80ms increments).
+ * `both` fill keeps items hidden during their delay, then holds the drawn state.
+ */
+@keyframes hg-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem); /* 16px rise */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: hg-hero-rise var(--duration-slow) var(--ease-craft) both;
+}
+
+/* Background: subtle one-time zoom-out on load. */
+@keyframes hg-hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-zoom {
+  animation: hg-hero-zoom var(--duration-zoom) var(--ease-craft) both;
+}
+
+@keyframes hg-hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: fade only — drop the rise, the stagger delay, and the zoom. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation-name: hg-hero-fade;
+    animation-delay: 0ms !important;
+  }
+  .hero-zoom {
+    animation: none;
+    transform: none;
+  }
+}
+
+/*
+ * Scroll entrances (progressive enhancement) — `.reveal-up` (fade + 24px rise)
+ * and `.reveal-pop` (scale-in, for the huge handwritten step numbers) settle when
+ * an ancestor gains `.js-inview` (added once by <InView>). The hidden start state
+ * is gated behind `.js` (set before paint in the layout), so with JS OFF nothing
+ * is hidden — the animation is purely additive. `.reveal-pop` lives on a wrapper
+ * so it never fights the number's own rotation transform.
+ */
+.reveal-up,
+.reveal-pop {
+  transition:
+    opacity var(--duration-slow) var(--ease-craft),
+    transform var(--duration-slow) var(--ease-craft);
+}
+
+.js .reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.js .reveal-pop {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.js-inview .reveal-up,
+.js-inview .reveal-pop {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: reveal instantly, no transforms (wins over the `.js` hidden). */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-up,
+  .js .reveal-pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/*
+ * Navbar CTA first-load pulse (Part 10 micro-interaction) — a subtle oak ring
+ * that pulses twice on initial page load, then never again (a persistent Navbar
+ * mounts once). Skipped entirely under reduced motion.
+ */
+@keyframes hg-nav-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--color-oak-300) / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(var(--color-oak-300) / 0.55);
+  }
+}
+
+.nav-cta-pulse {
+  animation: hg-nav-pulse var(--duration-slow) var(--ease-craft) 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta-pulse {
+    animation: none;
+  }
+}
+
+/*
+ * Our Work detail marquee (Part 14) — a duplicated track translated left by half
+ * its width for a seamless loop. Pauses on hover / keyboard focus within the strip.
+ * Under reduced motion the animation is removed and the strip rests at its start
+ * (Marquee.tsx makes it a static, horizontally scrollable row instead).
+ */
+@keyframes hg-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-group {
+  overflow-x: hidden;
+}
+
+.marquee-track {
+  animation: hg-marquee 40s linear infinite;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-group:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: no scroll animation; the strip becomes a static, snap-scrollable row. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+  .marquee-group {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .marquee-item {
+    scroll-snap-align: start;
+  }
+}
+
+/*
+ * Our Work grid filtering (Part 14) — entering cards fade + rise once on mount,
+ * staggered via an inline animation-delay. Exiting is a plain transition applied
+ * in WorkGrid.tsx. Reduced motion falls back to an instant appearance through the
+ * global reduce-motion reset below.
+ */
+@keyframes hg-work-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hg-work-exit {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.work-card-enter {
+  animation: hg-work-enter var(--duration-base) var(--ease-craft) both;
+}
+
+.work-card-exit {
+  animation: hg-work-exit var(--duration-base) var(--ease-craft) both;
+}
+
+/*
+ * Accessibility: honor the OS "reduce motion" setting globally.
+ * Later parts (SVG line-draw, chevron reveals) must remain readable with
+ * animation effectively disabled.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
